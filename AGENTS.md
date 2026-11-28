@@ -48,6 +48,14 @@ bun run --bun lint
 Use the Bun version pinned by `packageManager` in `package.json`.
 Check shell script changes with `shellcheck -x *.sh`.
 
+Run the pre-commit hooks with `prek` for changed files.
+They run the generic file checks, shfmt and ShellCheck for the shell scripts,
+`web-ext lint` for the extension, `cargo fmt`, and `cargo clippy`:
+
+```shell
+prek run --files <paths>
+```
+
 ```shell
 # Build the release CLI into the repository root and package the unsigned extension
 ./build.sh

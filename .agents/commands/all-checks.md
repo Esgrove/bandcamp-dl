@@ -32,7 +32,7 @@ and `.github/workflows/rust.yml` before running commands.
 The current scripts are authoritative if this checklist becomes stale.
 
 1. Record `git status --short`, the host OS and architecture, and the available toolchain versions
-   (`cargo`, `rustc`, `bun`, and `shellcheck`).
+   (`cargo`, `rustc`, `bun`, `shellcheck`, `shfmt`, and `prek`).
    Preserve existing work.
    Do not stage, commit, or run destructive Git commands.
    Do not clean build directories unless a check requires it.
@@ -56,7 +56,10 @@ The current scripts are authoritative if this checklist becomes stale.
 Run from the repository root, scoped to the selected area:
 
 - **Rust formatting**: `cargo fmt --check` (or `cargo fmt` when fixing).
-- **Shell scripts**: `shellcheck -x *.sh`, as in CI.
+- **Shell scripts**: `shellcheck -x *.sh`, as in CI,
+  and `shfmt -i 4 -ci -sr -d *.sh` (or `prek run shfmt --all-files` when fixing).
+- Do not use autofixing pre-commit hooks in `check-only` mode.
+  In fix mode, run `prek run --all-files` as a final check and review any hook edits before finishing.
 - Keep semantic line breaks in touched Markdown, and check `.agents/commands/` and `.agents/rules/` as well.
 
 ## Rust CLI

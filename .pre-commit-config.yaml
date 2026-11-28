@@ -1,0 +1,74 @@
+exclude: ^\.(idea|vscode)/
+repos:
+  # https://prek.j178.dev/builtin/#2-explicit-builtin-repository
+  - repo: builtin
+    hooks:
+      - id: check-added-large-files
+        priority: 1
+      - id: check-case-conflict
+        priority: 1
+      - id: check-executables-have-shebangs
+        priority: 1
+      - id: check-json
+        priority: 1
+      - id: check-merge-conflict
+        priority: 1
+      - id: check-shebang-scripts-are-executable
+        priority: 1
+      - id: check-symlinks
+        priority: 1
+      - id: check-toml
+        priority: 1
+      - id: check-xml
+        priority: 1
+      - id: check-yaml
+        priority: 1
+      - id: destroyed-symlinks
+        priority: 1
+      - id: end-of-file-fixer
+        priority: 1
+      - id: mixed-line-ending
+        priority: 1
+      - id: trailing-whitespace
+        priority: 1
+
+  - repo: local
+    hooks:
+      - id: shfmt
+        name: shfmt
+        entry: shfmt -i 4 -ci -sr -w
+        language: system
+        types: [shell]
+        priority: 1
+
+      - id: shellcheck
+        name: ShellCheck
+        entry: shellcheck -x
+        language: system
+        types: [shell]
+        priority: 2
+
+      - id: web-ext-lint
+        name: web-ext lint
+        description: Lint the Firefox extension with warnings as errors, as in CI.
+        entry: bun run --bun lint
+        pass_filenames: false
+        language: system
+        files: '^(extension/|package\.json$|bun\.lock$)'
+        priority: 2
+
+      - id: rust-fmt
+        name: cargo fmt
+        entry: cargo fmt --all
+        pass_filenames: false
+        language: system
+        files: '\.rs$|(^|/)Cargo\.toml$|^\.?rustfmt\.toml$'
+        priority: 1
+
+      - id: rust-clippy
+        name: cargo clippy
+        entry: cargo clippy --all-targets -- -Dwarnings
+        pass_filenames: false
+        language: system
+        files: '\.rs$|(^|/)Cargo\.(toml|lock)$|^\.cargo/config\.toml$|^\.?clippy\.toml$'
+        priority: 3

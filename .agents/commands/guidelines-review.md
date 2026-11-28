@@ -108,7 +108,7 @@ A lightweight review is not an exemption from it.
 - **Rust edits**: `cargo fmt` (or `cargo fmt --check`), `cargo clippy --all-targets -- -Dwarnings`,
   and `cargo test`.
 - **Extension edits**: `bun run test` and `bun run --bun lint`.
-- **Shell edits**: `shellcheck -x <paths>`.
+- **Shell edits**: `prek run --files <paths>`, which runs shfmt and `shellcheck -x`.
 - Escalate to the deeper checks in `.agents/commands/all-checks.md` if a change affects public APIs,
   persistence formats, concurrency, or security (such a change is no longer merely cosmetic).
 

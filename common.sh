@@ -1,8 +1,9 @@
-#!/bin/bash
+# shellcheck shell=bash
+# Shared shell helpers for the build, install, and release scripts.
 set -eo pipefail
 
 # Get absolute path to repo root
-REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null || (cd "$(dirname "${BASH_SOURCE[0]}")" && pwd))
+REPO_ROOT=$(git rev-parse --show-toplevel 2> /dev/null || (cd "$(dirname "${BASH_SOURCE[0]}")" && pwd) )
 export REPO_ROOT
 
 # Check platform: BSD (Mac) and GNU (Linux & Git for Windows) coreutils implementations have some differences
